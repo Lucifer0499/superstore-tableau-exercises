@@ -1,0 +1,603 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2026.3.0 (20263.26.1214.1327)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences />
+  <datasources>
+    <datasource caption='Orders (SampleSuperstore)' inline='true' name='federated.superstore2026' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Orders_SampleSuperstore' name='hyper.superstore2026'>
+            <connection authentication='auth-none' author-locale='en_US' class='hyper' dbname='C:/Users/Subrat/OneDrive/Documents/MBA/Tableau/Orders_SampleSuperstore.hyper' default-settings='yes' schema='Extract' tablename='Extract' />
+          </named-connection>
+        </named-connections>
+        <relation connection='hyper.superstore2026' name='Extract' table='[Extract].[Extract]' type='table' />
+      </connection>
+      <column caption='Customer Name (Clean)' datatype='string' name='[Calculation_CustNameClean]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='TRIM([Customer Name])' />
+      </column>
+      <column caption='Categories Bought (Customer)' datatype='integer' name='[Calculation_CatCount]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='{ FIXED [Customer ID] : COUNTD([Category]) }' />
+      </column>
+      <column caption='Cross-Sell Segment' datatype='string' name='[Calculation_CrossSellSeg]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_CatCount] = 1 THEN &quot;Single Category (1)&quot; ELSEIF [Calculation_CatCount] = 2 THEN &quot;Dual Category (2)&quot; ELSE &quot;All Categories (3)&quot; END' />
+      </column>
+      <column caption='Cross-Sell Status' datatype='string' name='[Calculation_CrossSellFlag]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_CatCount] = 1 THEN &quot;Single-Category Only&quot; ELSE &quot;Multi-Category (Cross-Sell)&quot; END' />
+      </column>
+      <column caption='Profit Margin %' datatype='real' default-format='p0.00%' name='[Calculation_ProfitMargin]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Profit]) / SUM([Sales])' />
+      </column>
+      <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+      <column datatype='string' name='[City]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column datatype='string' name='[Country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+      <column datatype='string' name='[Customer ID]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Customer Name]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='p0.0%' name='[Discount]' role='measure' type='quantitative' />
+      <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Order ID]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Person]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Postal Code]' role='dimension' semantic-role='[ZipCode].[Name]' type='nominal' />
+      <column datatype='string' name='[Product ID]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Product Name]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Profit]' role='measure' type='quantitative' />
+      <column datatype='integer' name='[Quantity]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Region]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Returned]' role='dimension' type='nominal' />
+      <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Sales]' role='measure' type='quantitative' />
+      <column datatype='string' name='[Segment]' role='dimension' type='nominal' />
+      <column datatype='date' name='[Ship Date]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Ship Mode]' role='dimension' type='nominal' />
+      <column datatype='string' name='[State]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column datatype='string' name='[Sub-Category]' role='dimension' type='nominal' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Ex 1 - Customer Sales &amp; Profit'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f2937' fontsize='12'>Exercise 1: Sales &amp; Profit by Customer (Analysis → Totals → Show Column Grand Totals)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Orders (SampleSuperstore)' name='federated.superstore2026' />
+          </datasources>
+          <datasource-dependencies datasource='federated.superstore2026'>
+            <column caption='Customer Name (Clean)' datatype='string' name='[Calculation_CustNameClean]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='TRIM([Customer Name])' />
+            </column>
+            <column caption='Profit Margin %' datatype='real' default-format='p0.00%' name='[Calculation_ProfitMargin]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Profit]) / SUM([Sales])' />
+            </column>
+            <column datatype='string' name='[Customer ID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Customer Name]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Profit]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_CustNameClean]' derivation='None' name='[none:Calculation_CustNameClean:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Customer ID]' derivation='None' name='[none:Customer ID:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_ProfitMargin]' derivation='User' name='[usr:Calculation_ProfitMargin:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.superstore2026].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.superstore2026].[sum:Sales:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.superstore2026].[sum:Profit:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.superstore2026].[usr:Calculation_ProfitMargin:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.superstore2026].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.superstore2026].[:Measure Names]' value='135' />
+            <format attr='text-align' value='right' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.superstore2026].[none:Calculation_CustNameClean:nk]' value='195' />
+            <format attr='width' field='[federated.superstore2026].[none:Customer ID:nk]' value='95' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='band-size' scope='rows' value='1' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.superstore2026].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.superstore2026].[none:Calculation_CustNameClean:nk] / [federated.superstore2026].[none:Customer ID:nk])</rows>
+        <cols>[federated.superstore2026].[:Measure Names]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Ex 2A - Sales by Year'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f2937' fontsize='12'>Total Sales by Year (2012–2015)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Orders (SampleSuperstore)' name='federated.superstore2026' />
+          </datasources>
+          <datasource-dependencies datasource='federated.superstore2026'>
+            <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Profit]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Order Date]' derivation='Year' name='[yr:Order Date:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.superstore2026].[sum:Sales:qk]' scope='rows' value='Total Sales ($)' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.superstore2026].[sum:Sales:qk]' />
+              <tooltip column='[federated.superstore2026].[sum:Profit:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+                <format attr='mark-color' value='#4e79a7' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.superstore2026].[sum:Sales:qk]</rows>
+        <cols>[federated.superstore2026].[yr:Order Date:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Ex 2B - Quarters Across Years'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f2937' fontsize='12'>Quarter Performance Across Years (Q1–Q4, 2012–2015)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Orders (SampleSuperstore)' name='federated.superstore2026' />
+          </datasources>
+          <datasource-dependencies datasource='federated.superstore2026'>
+            <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Profit]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Order Date]' derivation='Quarter' name='[qr:Order Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Order Date]' derivation='Year' name='[yr:Order Date:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.superstore2026].[sum:Sales:qk]' scope='rows' value='Sales ($)' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.superstore2026].[yr:Order Date:ok]' />
+              <text column='[federated.superstore2026].[sum:Sales:qk]' />
+              <tooltip column='[federated.superstore2026].[sum:Profit:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.superstore2026].[sum:Sales:qk]</rows>
+        <cols>([federated.superstore2026].[qr:Order Date:ok] / [federated.superstore2026].[yr:Order Date:ok])</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Ex 2C - Quarter x Year Matrix'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f2937' fontsize='12'>Quarter × Year Sales Matrix</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Orders (SampleSuperstore)' name='federated.superstore2026' />
+          </datasources>
+          <datasource-dependencies datasource='federated.superstore2026'>
+            <column datatype='date' name='[Order Date]' role='dimension' type='ordinal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Order Date]' derivation='Quarter' name='[qr:Order Date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Order Date]' derivation='Year' name='[yr:Order Date:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='text-align' value='right' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.superstore2026].[qr:Order Date:ok]' value='75' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.superstore2026].[sum:Sales:qk]' />
+              <text column='[federated.superstore2026].[sum:Sales:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.superstore2026].[qr:Order Date:ok]</rows>
+        <cols>[federated.superstore2026].[yr:Order Date:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Ex 3A - Customer Cross-Sell'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f2937' fontsize='12'>Customers by Sales &amp; Product Category Mix (Click Sort Descending ↓ on Sales axis)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Orders (SampleSuperstore)' name='federated.superstore2026' />
+          </datasources>
+          <datasource-dependencies datasource='federated.superstore2026'>
+            <column caption='Categories Bought (Customer)' datatype='integer' name='[Calculation_CatCount]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{ FIXED [Customer ID] : COUNTD([Category]) }' />
+            </column>
+            <column caption='Cross-Sell Segment' datatype='string' name='[Calculation_CrossSellSeg]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_CatCount] = 1 THEN &quot;Single Category (1)&quot; ELSEIF [Calculation_CatCount] = 2 THEN &quot;Dual Category (2)&quot; ELSE &quot;All Categories (3)&quot; END' />
+            </column>
+            <column caption='Customer Name (Clean)' datatype='string' name='[Calculation_CustNameClean]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='TRIM([Customer Name])' />
+            </column>
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Customer ID]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Customer Name]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Profit]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_CatCount]' derivation='None' name='[none:Calculation_CatCount:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[Calculation_CrossSellSeg]' derivation='None' name='[none:Calculation_CrossSellSeg:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_CustNameClean]' derivation='None' name='[none:Calculation_CustNameClean:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Category]' derivation='None' name='[none:Category:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.superstore2026].[none:Calculation_CustNameClean:nk]' value='185' />
+            <format attr='width' field='[federated.superstore2026].[none:Calculation_CatCount:ok]' value='70' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.superstore2026].[none:Category:nk]' />
+              <tooltip column='[federated.superstore2026].[none:Calculation_CrossSellSeg:nk]' />
+              <tooltip column='[federated.superstore2026].[sum:Profit:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>([federated.superstore2026].[none:Calculation_CustNameClean:nk] / [federated.superstore2026].[none:Calculation_CatCount:ok])</rows>
+        <cols>[federated.superstore2026].[sum:Sales:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Ex 3B - Cross-Sell Summary'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#1f2937' fontsize='12'>Cross-Selling Summary: Single vs. Multi-Category Customers</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Orders (SampleSuperstore)' name='federated.superstore2026' />
+          </datasources>
+          <datasource-dependencies datasource='federated.superstore2026'>
+            <column caption='Categories Bought (Customer)' datatype='integer' name='[Calculation_CatCount]' role='dimension' type='ordinal'>
+              <calculation class='tableau' formula='{ FIXED [Customer ID] : COUNTD([Category]) }' />
+            </column>
+            <column caption='Cross-Sell Segment' datatype='string' name='[Calculation_CrossSellSeg]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_CatCount] = 1 THEN &quot;Single Category (1)&quot; ELSEIF [Calculation_CatCount] = 2 THEN &quot;Dual Category (2)&quot; ELSE &quot;All Categories (3)&quot; END' />
+            </column>
+            <column caption='Profit Margin %' datatype='real' default-format='p0.00%' name='[Calculation_ProfitMargin]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='SUM([Profit]) / SUM([Sales])' />
+            </column>
+            <column datatype='string' name='[Category]' role='dimension' type='nominal' />
+            <column datatype='string' name='[Customer ID]' role='dimension' type='nominal' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Profit]' role='measure' type='quantitative' />
+            <column datatype='real' default-format='c&quot;$&quot;#,##0.00;(&quot;$&quot;#,##0.00)' name='[Sales]' role='measure' type='quantitative' />
+            <column-instance column='[Customer ID]' derivation='CountD' name='[ctd:Customer ID:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_CrossSellSeg]' derivation='None' name='[none:Calculation_CrossSellSeg:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Profit]' derivation='Sum' name='[sum:Profit:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Sales]' derivation='Sum' name='[sum:Sales:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calculation_ProfitMargin]' derivation='User' name='[usr:Calculation_ProfitMargin:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.superstore2026].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.superstore2026].[ctd:Customer ID:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.superstore2026].[sum:Sales:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.superstore2026].[sum:Profit:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.superstore2026].[usr:Calculation_ProfitMargin:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.superstore2026].[:Measure Names]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.superstore2026].[:Measure Names]' value='145' />
+            <format attr='text-align' value='right' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='width' field='[federated.superstore2026].[none:Calculation_CrossSellSeg:nk]' value='175' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.superstore2026].[Multiple Values]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.superstore2026].[none:Calculation_CrossSellSeg:nk]</rows>
+        <cols>[federated.superstore2026].[:Measure Names]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Dashboard - Exercise 1'>
+      <style />
+      <size maxheight='740' maxwidth='1140' minheight='740' minwidth='1140' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='96000' id='2' param='vert' type='layout-flow' w='97600' x='1200' y='2000'>
+            <zone forceUpdate='true' h='8000' id='3' type='text' w='97600' x='1200' y='2000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#0f172a' fontsize='16'>Exercise 1 — Customer Sales &amp; Profit with Grand Totals</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='margin' value='2' />
+                <format attr='padding' value='6' />
+                <format attr='background-color' value='#f1f5f9' />
+              </zone-style>
+            </zone>
+            <zone forceUpdate='true' h='5000' id='5' type='text' w='97600' x='1200' y='10000'>
+              <formatted-text>
+                <run fontcolor='#334155' fontsize='10'>SampleSuperstore (5,009 orders, 793 active customers)  |  Total Sales: $1,099,861.11  |  Total Profit: $132,626.41  |  Margin: 12.06%</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='margin' value='2' />
+                <format attr='padding' value='4' />
+                <format attr='background-color' value='#f8fafc' />
+              </zone-style>
+            </zone>
+            <zone h='83000' id='4' name='Ex 1 - Customer Sales &amp; Profit' w='97600' x='1200' y='15000'>
+              <zone-style>
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='Dashboard - Exercise 2'>
+      <style />
+      <size maxheight='740' maxwidth='1140' minheight='740' minwidth='1140' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='10' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='96000' id='11' param='vert' type='layout-flow' w='97600' x='1200' y='2000'>
+            <zone forceUpdate='true' h='8000' id='12' type='text' w='97600' x='1200' y='2000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#0f172a' fontsize='16'>Exercise 2 — Yearly Sales &amp; Quarterly Performance Across Years</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='margin' value='2' />
+                <format attr='padding' value='6' />
+                <format attr='background-color' value='#f1f5f9' />
+              </zone-style>
+            </zone>
+            <zone forceUpdate='true' h='5000' id='17' type='text' w='97600' x='1200' y='10000'>
+              <formatted-text>
+                <run fontcolor='#334155' fontsize='10'>Based on Order Date (2012–2015). Q4 drives 39.5% of Sales. Note: Order ID year prefixes are 1 year earlier (2011–2014) across all 5,009 rows.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='margin' value='2' />
+                <format attr='padding' value='4' />
+                <format attr='background-color' value='#f8fafc' />
+              </zone-style>
+            </zone>
+            <zone h='39000' id='13' param='horz' type='layout-flow' w='97600' x='1200' y='15000'>
+              <zone h='39000' id='14' name='Ex 2A - Sales by Year' w='40000' x='1200' y='15000'>
+                <zone-style>
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='39000' id='15' name='Ex 2C - Quarter x Year Matrix' w='57600' x='41200' y='15000'>
+                <zone-style>
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+            <zone h='44000' id='16' name='Ex 2B - Quarters Across Years' w='97600' x='1200' y='54000'>
+              <zone-style>
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='Dashboard - Exercise 3'>
+      <style />
+      <size maxheight='740' maxwidth='1140' minheight='740' minwidth='1140' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='20' type='layout-basic' w='100000' x='0' y='0'>
+          <zone h='96000' id='21' param='vert' type='layout-flow' w='97600' x='1200' y='2000'>
+            <zone forceUpdate='true' h='8000' id='22' type='text' w='97600' x='1200' y='2000'>
+              <formatted-text>
+                <run bold='true' fontcolor='#0f172a' fontsize='16'>Exercise 3 — Customer Ranking by Sales &amp; Product Category Cross-Selling</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='margin' value='2' />
+                <format attr='padding' value='6' />
+                <format attr='background-color' value='#f1f5f9' />
+              </zone-style>
+            </zone>
+            <zone forceUpdate='true' h='5000' id='25' type='text' w='97600' x='1200' y='10000'>
+              <formatted-text>
+                <run fontcolor='#334155' fontsize='10'>89.7% of customers (711 of 793) cross-buy 2+ categories. All-category buyers (47.8%) drive 62.0% of Sales &amp; 74.4% of Profit.</run>
+              </formatted-text>
+              <zone-style>
+                <format attr='margin' value='2' />
+                <format attr='padding' value='4' />
+                <format attr='background-color' value='#f8fafc' />
+              </zone-style>
+            </zone>
+            <zone h='25000' id='23' name='Ex 3B - Cross-Sell Summary' w='97600' x='1200' y='15000'>
+              <zone-style>
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+            <zone h='58000' id='24' name='Ex 3A - Customer Cross-Sell' w='97600' x='1200' y='40000'>
+              <zone-style>
+                <format attr='margin' value='4' />
+              </zone-style>
+            </zone>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Ex 1 - Customer Sales &amp; Profit'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Ex 2A - Sales by Year'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Ex 2B - Quarters Across Years'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Ex 2C - Quarter x Year Matrix'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Ex 3A - Customer Cross-Sell'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='worksheet' name='Ex 3B - Cross-Sell Summary'>
+      <cards>
+        <edge name='left'><strip size='160'><card type='pages' /><card type='filters' /><card type='marks' /></strip></edge>
+        <edge name='top'><strip size='2147483647'><card type='columns' /></strip><strip size='2147483647'><card type='rows' /></strip><strip size='31'><card type='title' /></strip></edge>
+      </cards>
+    </window>
+    <window class='dashboard' maximized='true' name='Dashboard - Exercise 2'>
+      <viewpoints>
+        <viewpoint name='Ex 2A - Sales by Year' />
+        <viewpoint name='Ex 2B - Quarters Across Years' />
+        <viewpoint name='Ex 2C - Quarter x Year Matrix' />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='dashboard' name='Dashboard - Exercise 1'>
+      <viewpoints>
+        <viewpoint name='Ex 1 - Customer Sales &amp; Profit' />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+    <window class='dashboard' name='Dashboard - Exercise 3'>
+      <viewpoints>
+        <viewpoint name='Ex 3A - Customer Cross-Sell' />
+        <viewpoint name='Ex 3B - Cross-Sell Summary' />
+      </viewpoints>
+      <active id='-1' />
+    </window>
+  </windows>
+</workbook>
